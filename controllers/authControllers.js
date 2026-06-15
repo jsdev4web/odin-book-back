@@ -7,7 +7,7 @@ async function authHome(req, res) {
     res.send("Sign up back end Home Page")
 }
 
-async function authData(req, res) {
+async function signUp(req, res) {
   try {
     console.log("backend data received", req.body);
 
@@ -39,4 +39,4 @@ async function authData(req, res) {
   }
 }
 
-export { authHome, authData}
+export { authHome, signUp}

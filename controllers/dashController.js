@@ -1,6 +1,5 @@
 import { prisma } from "../lib/prisma.config.js";
 
-
 async function dashHome(req, res) {
 
     console.log("test")
@@ -10,13 +9,12 @@ async function dashHome(req, res) {
 async function getProfiles(req, res) {
     
   try {
-    const currentUserId = req.user;
 
     const users = await prisma.user.findMany({
       where: {
         id: {
-          not: currentUserId,
-        },
+          not: req.user.id
+        }
       },
       select: {
         id: true,
@@ -24,7 +22,7 @@ async function getProfiles(req, res) {
 
         followers: {
           where: {
-            followerId: currentUserId,
+            followerId: req.user.id
           },
         },
       },
@@ -47,22 +45,24 @@ async function getProfiles(req, res) {
   }
 }
 
+
 async function followUser(req, res) {
-  console.log(req.body)
-  console.log("COOKIE:", req.headers.cookie);
-  console.log("SESSION:", req.session);
-  console.log("USER:", req.user);
-  //console.log(req.user.id)
-    /* try {
-      
+  try {
+    console.log("BODY:", req.body);
+
     const followerId = req.user.id;
     const { followingId } = req.body;
 
+    console.log("Follower:", followerId);
+    console.log("Following:", followingId);
+    console.log("REQ USER ID:", req.user.id);
+
     await prisma.follow.create({
       data: {
-        followerId,
-        followingId,
+        followerId: Number(followerId),
+        followingId: Number(followingId),
       },
+      skipDuplicates: true,
     });
 
     return res.status(201).json({
@@ -75,7 +75,7 @@ async function followUser(req, res) {
     return res.status(500).json({
       error: "Unable to follow user",
     });
-  } */
+  }
 }
 
 async function unfollowUser(req, res) {
@@ -105,4 +105,6 @@ async function unfollowUser(req, res) {
   }
 }
 
-export { dashHome, getProfiles, unfollowUser, followUser }
+
+
+export { dashHome, getProfiles, unfollowUser, followUser}

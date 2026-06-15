@@ -1,4 +1,3 @@
-import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
 import { prisma } from "../lib/prisma.config.js";
 import bcrypt from "bcryptjs"
@@ -38,21 +37,26 @@ const logins = passport => {
 
   // both of these functions are session data
   passport.serializeUser((user, done) => {
+  //console.log("serializeUser fired:", user.id);
   done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
-  console.log("🔥 DESERIALIZE FIRED:", id);
-
   try {
+    //console.log("DESERIALIZE USER RUNNING");
+    //console.log("ID FROM SESSION:", id);
+
     const user = await prisma.user.findUnique({
-      where: { id: Number(id) },
+      where: {
+        id: Number(id)
+      }
     });
 
-    console.log("👤 FOUND USER:", user);
+    //console.log("USER FOUND IN DESERIALIZE:", user);
 
     done(null, user);
   } catch (err) {
+    //console.log("DESERIALIZE ERROR:", err);
     done(err);
   }
 });

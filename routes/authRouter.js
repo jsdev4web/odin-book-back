@@ -3,12 +3,13 @@ import passport from "passport"
 
 const authRouter = Router();
 
-import { authHome, authData } from "../controllers/authControllers.js"
+import { authHome, signUp } from "../controllers/authControllers.js"
 
 authRouter.get("/", authHome);
-authRouter.post("/sign-up", authData)
+authRouter.post("/sign-up", signUp)
 
 authRouter.post("/login", passport.authenticate("local"), (req, res) => {
+ 
   res.json({
     success: true,
     id: req.user.id,
