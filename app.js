@@ -69,11 +69,8 @@ console.log("session:", req.session);
 });
 
 
-const PORT = 3000; // Port #app works off
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, (error) => { // tells node what app to listen on
-    if (error) {
-        throw error
-    }
-    console.log(`Listening on port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
